@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en" style="background:#050505">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Plugin Hub — Claude Code plugins &amp; skills</title>
+  <meta name="description" content="Browse every Claude Code plugin and skill from your marketplaces. Search, inspect, copy the install command." />
+  <meta name="theme-color" content="#050505" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23050505'/%3E%3Cpath d='M6 12a6 6 0 0 1 12 0' fill='none' stroke='%23ff7a45' stroke-width='2.2' stroke-linecap='round'/%3E%3Ccircle cx='12' cy='15.5' r='2' fill='white'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@400;500&display=swap" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body style="background:#050505;color:#fff">
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="header" id="header">
+    <a class="logo appear" href="#/" aria-label="Plugin Hub home" style="--d:0s">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13a7 7 0 0 1 14 0" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="16.5" r="2.4" fill="currentColor"/></svg>
+      <span>Plugin<span class="logo-suffix">Hub</span></span>
+    </a>
+    <nav class="tabs glass appear" role="tablist" aria-label="Catalog" style="--d:.08s">
+      <a href="#/plugins" data-tab="plugins" role="tab">Plugins <span class="count" id="count-plugins"></span></a>
+      <a href="#/skills" data-tab="skills" role="tab">Skills <span class="count" id="count-skills"></span></a>
+    </nav>
+    <a class="header-cta appear" href="#directory" data-jump style="--d:.16s">
+      Search <kbd>/</kbd>
+    </a>
+  </header>
+
+  <section class="hero" id="top">
+    <div class="hero-media" aria-hidden="true">
+      <video autoplay muted loop playsinline preload="auto"
+        src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261021_005636_b3cfb8b5-d8a7-4627-b543-4194e24ab5b7.mp4"></video>
+    </div>
+
+    <div class="hero-copy">
+      <a class="badge glass appear" href="#directory" data-jump style="--d:.2s">
+        <span class="badge-chip">Live</span>
+        <span id="badge-text">Read straight from your ~/.claude</span>
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </a>
+      <h1 class="appear" style="--d:.32s">
+        <span class="line">Teach Claude Code</span>
+        <span class="line"><em>new tricks.</em></span>
+      </h1>
+      <p class="lede appear" style="--d:.46s">
+        Every plugin and skill from your marketplaces, in one place. Read what each one ships, then copy the command and install it.
+      </p>
+      <div class="hero-ctas appear" style="--d:.58s">
+        <a class="btn-primary" href="#/plugins" data-jump>
+          Browse plugins
+          <span class="arrow"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 8h8M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </a>
+        <a class="btn-glass glass" href="#/skills" data-jump>Explore skills</a>
+      </div>
+    </div>
+
+    <footer class="hero-stats appear" id="hero-stats" style="--d:.74s"></footer>
+  </section>
+
+  <main class="directory" id="directory">
+    <div class="dir-head">
+      <div>
+        <p class="eyebrow" id="dir-eyebrow">01 / Plugins</p>
+        <h2 id="dir-title">The plugin <em>directory</em></h2>
+      </div>
+      <p class="dir-sub" id="dir-sub"></p>
+    </div>
+
+    <section class="controls" id="controls">
+      <div class="search glass">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="q" type="search" placeholder="Search name, description, author, tag" autocomplete="off" aria-label="Search" />
+        <kbd>/</kbd>
+      </div>
+      <div class="filters">
+        <div class="select glass"><select id="f-market" aria-label="Marketplace"></select></div>
+        <div class="select glass">
+          <select id="f-sort" aria-label="Sort">
+            <option value="relevance">Installed first</option>
+            <option value="name">Name A–Z</option>
+            <option value="components">Most components</option>
+          </select>
+        </div>
+        <label class="toggle glass"><input type="checkbox" id="f-installed" /><span class="switch" aria-hidden="true"></span> Installed only</label>
+      </div>
+      <div class="chips" id="chips"></div>
+    </section>
+
+    <p class="result-line" id="result-line"></p>
+    <section class="grid" id="grid" aria-live="polite"></section>
+    <div class="empty" id="empty" hidden>
+      <p>Nothing matches. Try another search or clear the filters.</p>
+      <button class="btn-glass glass" id="clear">Clear filters</button>
+    </div>
+  </main>
+
+  <footer class="foot" id="foot"></footer>
+
+  <div class="scrim" id="scrim" hidden></div>
+  <aside class="drawer" id="drawer" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Details">
+    <button class="close glass" id="close" aria-label="Close">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+    <div id="drawer-body"></div>
+  </aside>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="app.js" type="module"></script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+node_modules/
+.DS_Store
+# generated from your local ~/.claude — rebuild with `npm run build`
+public/catalog.json

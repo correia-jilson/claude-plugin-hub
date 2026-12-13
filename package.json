@@ -1,0 +1,12 @@
+{
+  "name": "claude-plugin-hub",
+  "version": "1.0.0",
+  "description": "A website for browsing Claude Code plugins and skills",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "build": "node scripts/build-catalog.mjs",
+    "serve": "node scripts/serve.mjs",
+    "dev": "node scripts/build-catalog.mjs && node scripts/serve.mjs"
+  }
+}
